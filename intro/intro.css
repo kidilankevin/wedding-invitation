@@ -218,7 +218,7 @@
   background: linear-gradient(90deg, #8a6a12, #e9cf7d, #8a6a12);
 }
 
-/* scroll hint + skip */
+/* scroll hint */
 .intro-hint {
   position: absolute;
   left: 50%;
@@ -246,23 +246,7 @@
   50%      { transform: translateY(8px); }
 }
 
-.intro-skip {
-  position: absolute;
-  top: calc(max(9vh, 56px) + 12px);
-  right: 14px;
-  z-index: 6;
-  background: rgba(255, 253, 248, 0.85);
-  color: #7a1c24;
-  border: 1px solid #c59b27;
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.75rem;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
 
-.intro-skip:hover { background: #c59b27; color: #fff; }
 
 /* people who prefer less motion skip the intro entirely */
 @media (prefers-reduced-motion: reduce) {

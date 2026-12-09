@@ -13,7 +13,6 @@
   var subtitle = document.getElementById('introSubtitle');
   var dateLine = document.getElementById('introDate');
   var hint = document.getElementById('introHint');
-  var skip = document.getElementById('introSkip');
   var petals = document.getElementById('introPetals');
 
   // scatter some falling petals
@@ -67,7 +66,6 @@
     intro.style.pointerEvents = out > 0.6 ? 'none' : '';
     scene.style.transform = 'scale(' + (1 + out * 0.15) + ')';
 
-    skip.style.display = p > 0.7 ? 'none' : '';
   }
 
   function onScroll() {
@@ -77,9 +75,6 @@
     }
   }
 
-  skip.addEventListener('click', function () {
-    window.scrollTo({ top: intro.offsetTop + intro.offsetHeight - window.innerHeight, behavior: 'smooth' });
-  });
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);

@@ -16,7 +16,6 @@
     introSubAfter: 'വിവാഹിതരായി',
     introDate: '2027 ജനുവരി 2 &amp; 4',
     introHint: 'തിരശ്ശീല തുറക്കാൻ താഴേക്ക് സ്ക്രോൾ ചെയ്യൂ',
-    introSkip: 'നേരെ പോകാം &#187;',
 
     blessings: 'സർവ്വശക്തനായ ദൈവത്തിന്റെയും ഞങ്ങളുടെ കുടുംബങ്ങളുടെയും അനുഗ്രഹത്തോടെ',
     invite: 'ഞങ്ങളുടെ',
@@ -167,7 +166,7 @@
   });
 
   // ---------- countdown ----------
-  var target = mode === 'between' ? WEDDING : BETROTHAL;
+  var target = WEDDING;   // countdown always runs to the wedding (4 Jan, 11:00 AM IST)
   function pad(v) { return (v < 10 ? '0' : '') + v; }
   function tick() {
     var diff = target - Date.now();

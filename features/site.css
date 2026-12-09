@@ -171,7 +171,7 @@ html[data-mode="after"] [data-mode-hide~="after"] { display: none !important; }
   color: #fff;
 }
 
-.intro-skip { top: calc(max(9vh, 56px) + 12px); }
+
 
 /* Malayalam typography */
 html[lang="ml"] body { font-family: 'Manjari', 'Montserrat', sans-serif; }
