@@ -1,0 +1,216 @@
+/* ===== Language toggle, calendar buttons, live stream, wedding-day / thank-you modes ===== */
+.couple-names .name {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  display: block;
+  margin: 0;
+}
+
+.hero-tagline {
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.with-love-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* mode visibility (set on <html data-mode="before|between|today|after">) */
+[data-mode-show] { display: none; }
+html[data-mode="before"]  [data-mode-show~="before"],
+html[data-mode="between"] [data-mode-show~="between"],
+html[data-mode="today"]   [data-mode-show~="today"],
+html[data-mode="after"]   [data-mode-show~="after"] { display: block; }
+html[data-mode="after"] [data-mode-hide~="after"] { display: none !important; }
+
+.today-banner {
+  margin: 26px auto 10px;
+  max-width: 560px;
+  padding: 22px 20px;
+  border: 1px solid var(--gold-light);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffaf2, #fbefe2);
+  box-shadow: 0 6px 18px rgba(122, 28, 36, 0.08);
+}
+
+.today-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  color: var(--burgundy);
+  line-height: 1.2;
+  animation: today-glow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes today-glow {
+  from { text-shadow: 0 0 0 rgba(197, 155, 39, 0); }
+  to   { text-shadow: 0 0 18px rgba(197, 155, 39, 0.55); }
+}
+
+.today-banner p {
+  color: var(--text-muted);
+  margin: 6px 0 4px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* calendar buttons */
+.cal-row {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.cal-label {
+  width: 100%;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cal-btn {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  color: var(--burgundy);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: #fffdf8;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cal-btn:hover { background: var(--gold); color: #fff; }
+
+/* live stream */
+.live-card {
+  max-width: 700px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #fffdf9, #fbf0e6);
+  position: relative;
+}
+
+.live-dot {
+  width: 12px;
+  height: 12px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: #d62f3f;
+  box-shadow: 0 0 0 0 rgba(214, 47, 63, 0.6);
+  animation: live-pulse 1.6s infinite;
+}
+
+@keyframes live-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(214, 47, 63, 0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(214, 47, 63, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(214, 47, 63, 0); }
+}
+
+.live-when {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.live-soon {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.live-link.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* language toggle */
+.lang-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 60;
+  display: flex;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.lang-toggle button {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  font-family: 'Montserrat', 'Manjari', sans-serif;
+  font-size: 0.78rem;
+  color: var(--burgundy);
+  cursor: pointer;
+}
+
+.lang-toggle button.active {
+  background: var(--burgundy);
+  color: #fff;
+}
+
+.intro-skip { top: calc(max(9vh, 56px) + 12px); }
+
+/* Malayalam typography */
+html[lang="ml"] body { font-family: 'Manjari', 'Montserrat', sans-serif; }
+html[lang="ml"] .script-title,
+html[lang="ml"] .couple-names,
+html[lang="ml"] .today-title,
+html[lang="ml"] .intro-title {
+  font-family: 'Noto Serif Malayalam', serif;
+  font-weight: 600;
+}
+html[lang="ml"] .script-title { font-size: 2.6rem; line-height: 1.5; }
+html[lang="ml"] .couple-names { font-size: 2.5rem; line-height: 1.5; }
+html[lang="ml"] .today-title { font-size: 2.1rem; line-height: 1.5; }
+html[lang="ml"] .intro-title { font-size: clamp(2.4rem, 9vmin, 4.6rem); line-height: 1.4; }
+html[lang="ml"] .section-heading,
+html[lang="ml"] .card h3,
+html[lang="ml"] .family-title,
+html[lang="ml"] .family-house {
+  font-family: 'Noto Serif Malayalam', serif;
+  line-height: 1.5;
+}
+html[lang="ml"] .section-heading { font-size: 1.8rem; }
+html[lang="ml"] .card h3 { font-size: 1.6rem; }
+html[lang="ml"] .subtitle-caps,
+html[lang="ml"] .intro-subtitle,
+html[lang="ml"] .cal-label,
+html[lang="ml"] .time-card small {
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[lang="ml"] .subtitle-caps { font-size: 0.95rem; }
+html[lang="ml"] .btn { letter-spacing: 0; }
+
+@media (max-width: 600px) {
+  html[lang="ml"] .script-title { font-size: 2.1rem; }
+  html[lang="ml"] .couple-names { font-size: 2.1rem; }
+  .today-title { font-size: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .today-title, .live-dot { animation: none; }
+}

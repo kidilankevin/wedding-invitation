@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ebi & Diya//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:betrothal-20270102@invite.ebidiya.ca
+DTSTAMP:20261209T000000Z
+DTSTART:20270102T070000Z
+DTEND:20270102T093000Z
+SUMMARY:Ebi & Diya — Betrothal Ceremony
+LOCATION:Fathima Matha Church\, Thennathoor
+DESCRIPTION:Betrothal at 12:30 PM IST. Reception 1:00–3:00 PM at Nambiaparambil Convention Centre. Details: https://invite.ebidiya.ca
+URL:https://invite.ebidiya.ca
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ebi & Diya — Betrothal Ceremony tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR

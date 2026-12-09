@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ebi & Diya//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-20270104@invite.ebidiya.ca
+DTSTAMP:20261209T000000Z
+DTSTART:20270104T053000Z
+DTEND:20270104T093000Z
+SUMMARY:Ebi & Diya — Holy Matrimony
+LOCATION:St. Mary’s Syro Malabar Forane Church\, Pullinkunnu
+DESCRIPTION:Wedding at 11:00 AM IST. Reception at 1:00 PM in the Parish Hall. Details: https://invite.ebidiya.ca
+URL:https://invite.ebidiya.ca
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ebi & Diya — Holy Matrimony tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR
