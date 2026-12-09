@@ -2,6 +2,7 @@
 (function () {
   // ---------- settings you can change ----------
   var LIVE_STREAM_URL = '';   // paste the YouTube / Facebook live link here when you have it
+  var SHOW_LANGUAGE_TOGGLE = false;   // set to true to show the English / Malayalam switch
 
   var BETROTHAL = new Date('2027-01-02T12:30:00+05:30').getTime();
   var WEDDING = new Date('2027-01-04T11:00:00+05:30').getTime();
@@ -153,7 +154,12 @@
   var saved = null;
   try { saved = localStorage.getItem('invite-lang'); } catch (e) {}
   var forcedLang = (location.search.match(/[?&]lang=(en|ml)/) || [])[1];
-  setLang(forcedLang || saved || ((navigator.language || '').indexOf('ml') === 0 ? 'ml' : 'en'));
+  if (!SHOW_LANGUAGE_TOGGLE) {
+    document.documentElement.classList.add('no-lang-toggle');
+    setLang(forcedLang || 'en');
+  } else {
+    setLang(forcedLang || saved || ((navigator.language || '').indexOf('ml') === 0 ? 'ml' : 'en'));
+  }
 
   document.getElementById('langToggle').addEventListener('click', function (e) {
     var lang = e.target.getAttribute && e.target.getAttribute('data-lang');

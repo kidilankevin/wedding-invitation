@@ -214,3 +214,45 @@ html[lang="ml"] .btn { letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) {
   .today-title, .live-dot { animation: none; }
 }
+
+/* ===== Photos blend softly into the page (feathered edges, no borders) ===== */
+.hero-photo,
+.gallery-grid img {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
+          mask-composite: intersect;
+}
+
+.hero-photo {
+  max-width: 560px;
+  height: 560px;
+  object-position: 50% 40%;
+}
+
+.gallery-grid {
+  gap: 0;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gallery-grid img {
+  height: 300px;
+}
+
+@media (max-width: 600px) {
+  .hero-photo { height: 460px; object-position: 62% 40%; }
+  .gallery-grid img { height: 200px; }
+}
+
+/* language switch stays hidden until it's switched on in features/site.js */
+html.no-lang-toggle .lang-toggle { display: none; }
