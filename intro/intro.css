@@ -2,7 +2,7 @@
 .intro {
   position: relative;
   z-index: 50;
-  height: 420vh;               /* scroll distance for the whole intro */
+  height: 230vh;               /* scroll distance for the whole intro */
   margin-bottom: -100vh;       /* the invitation slides in underneath as the stage fades */
 }
 
