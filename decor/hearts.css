@@ -1,0 +1,57 @@
+/* ===== Romantic background: soft blush gradient, faint heart pattern, floating hearts ===== */
+body {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(246, 198, 207, 0.45), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 85% 90%, rgba(230, 211, 163, 0.45), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 20c0-4 6-4 6 0 0-4 6-4 6 0 0 4-6 7-6 10 0-3-6-6-6-10z' fill='%23c59b27' fill-opacity='0.10'/%3E%3Cpath d='M44 48c0-3 4.5-3 4.5 0 0-3 4.5-3 4.5 0 0 3-4.5 5-4.5 7.5 0-2.5-4.5-4.5-4.5-7.5z' fill='%237a1c24' fill-opacity='0.07'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fdf3ef 0%, #fcf8f2 45%, #f9efe4 100%);
+  background-attachment: fixed;
+}
+
+/* let the hearts glow faintly through the card */
+.page-frame {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.78) 0%, rgba(249, 243, 232, 0.78) 100%);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+}
+
+.love-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.love-layer .float {
+  position: absolute;
+  bottom: -40px;
+  line-height: 1;
+  will-change: transform, opacity;
+  animation: love-rise var(--dur, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.love-layer .float svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: love-sway var(--sway, 4s) ease-in-out infinite alternate;
+}
+
+@keyframes love-rise {
+  0%   { transform: translateY(0) rotate(var(--rot, 0deg)); opacity: 0; }
+  10%  { opacity: var(--alpha, 0.4); }
+  85%  { opacity: var(--alpha, 0.4); }
+  100% { transform: translateY(-115vh) rotate(calc(var(--rot, 0deg) * -1)); opacity: 0; }
+}
+
+@keyframes love-sway {
+  from { transform: translateX(-18px) scale(0.95); }
+  to   { transform: translateX(18px) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .love-layer { display: none; }
+}

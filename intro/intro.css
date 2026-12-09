@@ -1,4 +1,4 @@
-/* ===== Curtain + dancing couple intro ===== */
+/* ===== Curtain intro ===== */
 .intro {
   position: relative;
   z-index: 50;
@@ -52,22 +52,22 @@
   background: radial-gradient(ellipse, rgba(255, 230, 170, 0.35), transparent 70%);
 }
 
-/* the scene that holds the couple and the title */
+/* the scene that holds the names and dates */
 .intro-scene {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 9vh;
+  justify-content: center;
+  padding: 0 20px;
   opacity: 0;
 }
 
 .intro-title {
   font-family: 'Great Vibes', cursive;
   color: #f3dfa6;
-  font-size: clamp(2.4rem, 8vmin, 4.6rem);
+  font-size: clamp(3.2rem, 13vmin, 7rem);
   line-height: 1.1;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
   opacity: 0;
@@ -79,106 +79,21 @@
   color: #e6d3a3;
   letter-spacing: 4px;
   text-transform: uppercase;
-  font-size: clamp(0.75rem, 2.2vmin, 1rem);
+  font-size: clamp(0.8rem, 2.6vmin, 1.2rem);
   margin-top: 4px;
-  margin-bottom: 1.5vh;
+  margin-top: 6px;
   opacity: 0;
 }
 
-.couple-wrap {
-  width: min(78vw, 58vh, 460px);
-}
-
-.couple-svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  display: block;
-}
-
-/* ---- dance animations (run only while .is-dancing is on the stage) ---- */
-.couple-svg .couple,
-.couple-svg .groom-legs .leg-a,
-.couple-svg .groom-legs .leg-b,
-.couple-svg .bride-skirt,
-.couple-svg .veil,
-.couple-svg .heart {
-  animation-play-state: paused;
-}
-
-.is-dancing .couple-svg .couple,
-.is-dancing .couple-svg .groom-legs .leg-a,
-.is-dancing .couple-svg .groom-legs .leg-b,
-.is-dancing .couple-svg .bride-skirt,
-.is-dancing .couple-svg .veil,
-.is-dancing .couple-svg .heart {
-  animation-play-state: running;
-}
-
-.couple-svg .couple {
-  transform-box: view-box;
-  transform-origin: 200px 400px;
-  animation: waltz 3.2s ease-in-out infinite;
-}
-
-@keyframes waltz {
-  0%   { transform: translateX(-16px) rotate(-3deg) translateY(0); }
-  25%  { transform: translateX(0) rotate(0deg) translateY(-6px); }
-  50%  { transform: translateX(16px) rotate(3deg) translateY(0); }
-  75%  { transform: translateX(0) rotate(0deg) translateY(-6px); }
-  100% { transform: translateX(-16px) rotate(-3deg) translateY(0); }
-}
-
-.couple-svg .groom-legs .leg-a,
-.couple-svg .groom-legs .leg-b {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-}
-
-.couple-svg .groom-legs .leg-a { animation: step 1.6s ease-in-out infinite; }
-.couple-svg .groom-legs .leg-b { animation: step 1.6s ease-in-out infinite reverse; }
-
-@keyframes step {
-  0%, 100% { transform: rotate(-5deg); }
-  50%      { transform: rotate(5deg); }
-}
-
-.couple-svg .bride-skirt {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  animation: swish 1.6s ease-in-out infinite alternate;
-}
-
-@keyframes swish {
-  from { transform: skewX(-7deg) scaleX(1.03); }
-  to   { transform: skewX(7deg) scaleX(0.97); }
-}
-
-.couple-svg .veil {
-  transform-box: fill-box;
-  transform-origin: 0 0;
-  animation: veil 1.6s ease-in-out infinite alternate;
-}
-
-@keyframes veil {
-  from { transform: rotate(-2deg); }
-  to   { transform: rotate(4deg); }
-}
-
-.couple-svg .heart {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
+.intro-date {
+  font-family: 'Cormorant Garamond', serif;
+  color: #f3dfa6;
+  font-size: clamp(1rem, 3vmin, 1.4rem);
+  margin-top: 18px;
+  padding: 6px 22px;
+  border-top: 1px solid rgba(233, 207, 125, 0.6);
+  border-bottom: 1px solid rgba(233, 207, 125, 0.6);
   opacity: 0;
-  animation: float-heart 3.2s ease-out infinite;
-}
-
-.couple-svg .heart.h2 { animation-delay: 1.1s; }
-.couple-svg .heart.h3 { animation-delay: 2.2s; }
-
-@keyframes float-heart {
-  0%   { opacity: 0; transform: translateY(10px) scale(0.6); }
-  20%  { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-70px) scale(1.1); }
 }
 
 /* falling petals */

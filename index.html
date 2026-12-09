@@ -299,9 +299,10 @@
     }
   </style>
   <link rel="stylesheet" href="intro/intro.css">
+  <link rel="stylesheet" href="decor/hearts.css">
 </head>
 <body>
-  <!-- ===== Curtain + dancing couple intro (styles in intro/intro.css, logic in intro/intro.js) ===== -->
+  <!-- ===== Curtain intro (styles in intro/intro.css, logic in intro/intro.js) ===== -->
   <div class="intro" id="intro" aria-label="Animated welcome">
     <div class="intro-stage" id="introStage">
       <div class="intro-spot"></div>
@@ -312,101 +313,7 @@
       <div class="intro-scene" id="introScene">
         <div class="intro-title" id="introTitle">Ebi &amp; Diya</div>
         <div class="intro-subtitle" id="introSubtitle">are getting married</div>
-        <div class="couple-wrap">
-          <svg class="couple-svg" viewBox="0 0 400 420" role="img" aria-label="Ebi and Diya dancing in their wedding outfits">
-            <defs>
-              <linearGradient id="suit" x1="0" x2="1">
-                <stop offset="0" stop-color="#151a26"/>
-                <stop offset="0.5" stop-color="#232b3d"/>
-                <stop offset="1" stop-color="#151a26"/>
-              </linearGradient>
-              <linearGradient id="gown" x1="0" x2="1">
-                <stop offset="0" stop-color="#f4ead6"/>
-                <stop offset="0.45" stop-color="#fffdf7"/>
-                <stop offset="1" stop-color="#efe2c6"/>
-              </linearGradient>
-              <path id="heartShape" d="M0 4 C0 -2 8 -2 8 4 C8 -2 16 -2 16 4 C16 10 8 14 8 18 C8 14 0 10 0 4 Z"/>
-            </defs>
-
-            <!-- shadow on the floor -->
-            <ellipse cx="210" cy="392" rx="150" ry="14" fill="rgba(0,0,0,0.35)"/>
-
-            <g class="couple">
-              <!-- ===== GROOM (left, facing right) ===== -->
-              <g class="groom-legs">
-                <g class="leg-a">
-                  <rect x="108" y="246" width="30" height="132" rx="6" fill="#141924"/>
-                  <ellipse cx="130" cy="380" rx="20" ry="8" fill="#050505"/>
-                </g>
-                <g class="leg-b">
-                  <rect x="144" y="246" width="30" height="132" rx="6" fill="#1a2030"/>
-                  <ellipse cx="166" cy="380" rx="20" ry="8" fill="#050505"/>
-                </g>
-              </g>
-              <!-- far arm -->
-              <path d="M104 150 Q88 196 94 238" stroke="url(#suit)" stroke-width="20" stroke-linecap="round" fill="none"/>
-              <circle cx="94" cy="246" r="8" fill="#b97c55"/>
-              <!-- jacket -->
-              <path d="M98 142 Q140 126 182 142 L178 254 Q140 262 102 254 Z" fill="url(#suit)"/>
-              <path d="M127 138 L153 138 L140 188 Z" fill="#ffffff"/>
-              <path d="M137 142 L143 142 L146 178 L140 188 L134 178 Z" fill="#7a1c24"/>
-              <path d="M127 138 L120 204 L140 188 M153 138 L160 204 L140 188" stroke="#0b0e15" stroke-width="2.5" fill="none"/>
-              <circle cx="140" cy="210" r="2.6" fill="#0b0e15"/>
-              <circle cx="140" cy="230" r="2.6" fill="#0b0e15"/>
-              <!-- boutonniere -->
-              <circle cx="164" cy="162" r="6" fill="#fffdf7"/>
-              <circle cx="164" cy="162" r="2.5" fill="#e6d3a3"/>
-              <path d="M160 168 L157 176 M166 168 L168 176" stroke="#4f7a3a" stroke-width="2"/>
-              <!-- neck + face -->
-              <rect x="129" y="116" width="22" height="24" rx="6" fill="#b97c55"/>
-              <image href="intro/groom-face.webp" x="90" y="14" width="100" height="123"/>
-
-              <!-- ===== BRIDE (right, facing left) ===== -->
-              <g class="bride-skirt">
-                <path d="M254 202 L306 202 Q338 290 354 380 Q280 398 204 380 Q222 290 254 202 Z" fill="url(#gown)" stroke="#e6d3a3" stroke-width="1.5"/>
-                <path d="M268 212 Q258 300 246 386 M292 212 Q302 300 314 388 M280 212 L280 392" stroke="#eadcc0" stroke-width="1.5" fill="none"/>
-                <path d="M207 372 Q280 390 351 372" stroke="#c59b27" stroke-width="7" fill="none"/>
-                <path d="M207 362 Q280 380 349 362" stroke="#e9cf7d" stroke-width="2" fill="none"/>
-              </g>
-              <!-- bodice + gold pallu -->
-              <path d="M257 146 Q280 136 303 146 L307 206 L253 206 Z" fill="url(#gown)" stroke="#e6d3a3" stroke-width="1.5"/>
-              <path d="M262 146 L307 196 L304 208 L256 158 Z" fill="#c59b27" opacity="0.85"/>
-              <!-- far arm + bouquet -->
-              <path d="M302 152 Q316 190 318 222" stroke="#f3ead8" stroke-width="13" stroke-linecap="round" fill="none"/>
-              <g>
-                <circle cx="318" cy="238" r="10" fill="#4f7a3a"/>
-                <circle cx="312" cy="232" r="7" fill="#fffdf7"/>
-                <circle cx="324" cy="232" r="7" fill="#f6c6cf"/>
-                <circle cx="318" cy="242" r="7" fill="#fffdf7"/>
-                <circle cx="310" cy="243" r="5" fill="#e6d3a3"/>
-                <circle cx="326" cy="244" r="5" fill="#d9798a"/>
-                <path d="M318 248 L316 268 M320 248 L322 266" stroke="#e9cf7d" stroke-width="2"/>
-              </g>
-              <!-- neck + face -->
-              <rect x="269" y="126" width="20" height="22" rx="6" fill="#c08660"/>
-              <image href="intro/bride-face.webp" x="230" y="24" width="96" height="117"/>
-              <!-- veil with gold tiara -->
-              <g class="veil">
-                <path d="M252 46 C258 18 314 10 332 40 C344 70 342 110 338 140 C352 220 362 300 356 376 L320 376 C320 300 312 200 302 142 C300 108 294 72 280 54 C270 46 260 46 252 46 Z" fill="#fffdf8" opacity="0.92"/>
-                <path d="M252 46 C260 30 276 26 290 34 C298 40 300 56 300 72" stroke="#c59b27" stroke-width="3" fill="none"/>
-                <circle cx="262" cy="36" r="3.2" fill="#f6c6cf"/>
-                <circle cx="276" cy="30" r="3.2" fill="#fffdf7" stroke="#c59b27" stroke-width="1"/>
-                <circle cx="290" cy="34" r="3.2" fill="#f6c6cf"/>
-              </g>
-              <!-- bride's arm on groom's shoulder -->
-              <path d="M258 154 Q222 176 184 146" stroke="#f3ead8" stroke-width="12" stroke-linecap="round" fill="none"/>
-              <circle cx="181" cy="144" r="6.5" fill="#c08660"/>
-              <!-- groom's arm around bride's waist -->
-              <path d="M176 152 Q204 206 246 214" stroke="url(#suit)" stroke-width="18" stroke-linecap="round" fill="none"/>
-              <circle cx="252" cy="214" r="7.5" fill="#b97c55"/>
-
-              <!-- floating hearts -->
-              <use href="#heartShape" class="heart h1" x="202" y="44" fill="#e0566b"/>
-              <use href="#heartShape" class="heart h2" x="212" y="62" fill="#f3a0ad"/>
-              <use href="#heartShape" class="heart h3" x="192" y="66" fill="#c59b27"/>
-            </g>
-          </svg>
-        </div>
+        <div class="intro-date" id="introDate">2 &amp; 4 January 2027</div>
       </div>
 
       <!-- curtains -->
@@ -592,5 +499,6 @@
   </script>
 
   <script src="intro/intro.js"></script>
+  <script src="decor/hearts.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Curtain + dancing couple intro, driven by scroll position.
+// Curtain intro, driven by scroll position.
 (function () {
   var intro = document.getElementById('intro');
   if (!intro) return;
@@ -11,6 +11,7 @@
   var mono = document.getElementById('curtainMonogram');
   var title = document.getElementById('introTitle');
   var subtitle = document.getElementById('introSubtitle');
+  var dateLine = document.getElementById('introDate');
   var hint = document.getElementById('introHint');
   var skip = document.getElementById('introSkip');
   var petals = document.getElementById('introPetals');
@@ -49,16 +50,16 @@
     left.style.transform = 'translateX(' + (-o * 100) + '%) scaleX(' + (1 - o * 0.3) + ')';
     right.style.transform = 'translateX(' + (o * 100) + '%) scaleX(' + (1 - o * 0.3) + ')';
 
-    // 3) couple appears and dances
+    // 3) names, tagline and dates appear on the stage
     var sc = range(p, 0.12, 0.28);
     scene.style.opacity = sc;
     petals.style.opacity = sc;
-    stage.classList.toggle('is-dancing', sc > 0 && p < 0.99);
 
-    var t = ease(range(p, 0.32, 0.44));
+    var t = ease(range(p, 0.2, 0.36));
     title.style.opacity = t;
     title.style.transform = 'translateY(' + (20 - t * 20) + 'px)';
-    subtitle.style.opacity = range(p, 0.4, 0.5);
+    subtitle.style.opacity = range(p, 0.32, 0.44);
+    dateLine.style.opacity = range(p, 0.4, 0.52);
 
     // 4) the whole stage fades into the invitation
     var out = range(p, 0.72, 1);
