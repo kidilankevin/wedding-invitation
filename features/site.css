@@ -215,8 +215,7 @@ html[lang="ml"] .btn { letter-spacing: 0; }
   .today-title, .live-dot { animation: none; }
 }
 
-/* ===== Photos blend softly into the page (feathered edges, no borders) ===== */
-.hero-photo,
+/* ===== Gallery photos blend softly into the page (feathered edges, no borders) ===== */
 .gallery-grid img {
   border: 0;
   border-radius: 0;
@@ -229,12 +228,6 @@ html[lang="ml"] .btn { letter-spacing: 0; }
     linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
           mask-composite: intersect;
-}
-
-.hero-photo {
-  max-width: 560px;
-  height: 560px;
-  object-position: 50% 40%;
 }
 
 .gallery-grid {
@@ -250,7 +243,6 @@ html[lang="ml"] .btn { letter-spacing: 0; }
 }
 
 @media (max-width: 600px) {
-  .hero-photo { height: 460px; object-position: 62% 40%; }
   .gallery-grid img { height: 200px; }
 }
 
